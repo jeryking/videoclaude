@@ -4,10 +4,13 @@ import { StarterDemoVideo } from './StarterDemoVideo';
 import {MotivoStudy, StudyStyle} from './MotivoStudy';
 import {GalleryPoster} from './GalleryPoster';
 import {gallery} from './gallery-data';
+import {TerpenjaraPromo} from './terpenjara/TerpenjaraPromo';
+import {TOTAL} from './terpenjara/content';
 
 export const RemotionRoot: React.FC = () => {
   return (
     <>
+      <Composition id="Terpenjara-Promo-Portrait" component={TerpenjaraPromo} durationInFrames={TOTAL} fps={30} width={1080} height={1920} />
       {gallery.map(poster => <Composition
         key={poster.slug}
         id={`Gallery-${poster.slug}`}
