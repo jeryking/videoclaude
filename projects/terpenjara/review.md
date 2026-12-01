@@ -25,3 +25,8 @@
 - Balance: pass (meter) — versi 15s, RMS semasa ucapan: VO −18 hingga −20 dB, muzik −35 hingga −41 dB (15–22 dB di bawah suara); dalam jeda muzik naik ke ≈ −32 dB.
 - Sound: **belum didengar** — kejelasan suara, rasa muzik dan peralihan perlu didengar oleh manusia, termasuk pada pembesar suara telefon.
 - Rights: muzik dibekalkan pengguna (nama fail menunjukkan Pixabay Music, atlasaudio, 510218); lesen tidak disemak oleh agent.
+
+# Review — versi berharga (2026-12-01): out/terpenjara-iklan-15s-harga.mp4, out/terpenjara-36s-harga.mp4
+- Truth: pass — RM79 disahkan semula di WooCommerce tanpasedar.com (produk 7056) sebelum dipaparkan. Kemas kini video jika harga berubah atau ada promosi.
+- Readability/placement: pass (statik) — kumpulan CTA dinaikkan ke 16.5% dari bawah supaya tidak dilindungi kapsyen/butang Reels/TikTok; tidak bertindih dengan buku.
+- Timing: pass — 15.000s / 36.000s, audio campuran tidak berubah.

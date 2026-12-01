@@ -23,7 +23,8 @@ const TextCue: React.FC<{cue: Cue; bottom?: number}> = ({cue, bottom = 0.25}) =>
   return <AbsoluteFill style={{justifyContent: 'flex-end', padding: `0 ${width * 0.085}px ${height * bottom}px`, opacity, pointerEvents: 'none'}}>
     <div style={{transform: `translateY(${rise}px)`, fontFamily: DISPLAY, color: CREAM, textShadow: '0 2px 24px rgba(10,3,5,.55)'}}>
       {cue.lines.map((l, i) => <div key={i} style={{
-        fontSize: l.bold ? cue.size : cue.size * 0.62, fontWeight: l.bold ? 700 : 300,
+        color: l.accent ? WARM : CREAM, marginTop: (l.gapBefore ?? 0) * cue.size,
+        fontSize: (l.bold ? cue.size : cue.size * 0.62) * (l.scale ?? 1), fontWeight: l.bold ? 700 : 300,
         lineHeight: l.bold ? 1.02 : 1.25, letterSpacing: l.bold ? '-0.035em' : '-0.005em',
         whiteSpace: 'pre-line', marginBottom: l.bold ? 0 : cue.size * 0.12,
       }}>{l.text}</div>)}
@@ -125,7 +126,7 @@ export const TerpenjaraPromo: React.FC<{cut: CutId}> = ({cut}) => {
           {shot.kind === 'crop' && <CropShot shot={shot} />}
           {shot.kind === 'author' && <AuthorShot />}
           {shot.kind === 'book' && <BookShot shot={shot} />}
-          {shot.cues.map((c, j) => <TextCue key={j} cue={c} bottom={shot.kind === 'author' ? 0.2 : shot.kind === 'book' ? 0.11 : 0.25} />)}
+          {shot.cues.map((c, j) => <TextCue key={j} cue={c} bottom={shot.kind === 'author' ? 0.2 : shot.kind === 'book' ? 0.165 : 0.25} />)}
         </Fade>
       </Sequence>;
     })}

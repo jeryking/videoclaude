@@ -12,7 +12,7 @@ Masa frasa VO diukur dengan `silencedetect` (−38 dB, 0.18s); frame mutlak = (s
 | 6 | 688–800 | "Ada yang menahan kita, walaupun tiada yang mengunci." 23.00–25.85 | A masuk ke cahaya pintu, 25f akhir jadi putih hangat | "Ada yang menahan kita, / **walaupun tiada / yang mengunci.**" f694–785 |
 | 7 | 800–872 | "Terpenjara Tanpa Sedar." 26.73–28.07 | Buku (pendedahan) dari kilauan putih, putaran 3D | none — tajuk pada muka depan buku |
 | 8 | 872–950 | "Buku terbaru Da'i Izzhar Nazri." 28.54–30.63 | B dalam bingkai pintu bercahaya, pintu "terbuka" | "Buku terbaru / **Da’i Izzhar Nazri**" f876–950 |
-| 9 | 950–1080 | "Dapatkan di tanpasedar dot com." 31.17–33.18, kemudian senyap ~2.2s | Buku hampir lurus, perlahan | "Dapatkan di / **tanpasedar.com**" f952–1080 (kekal hingga akhir) |
+| 9 | 950–1080 | "Dapatkan di tanpasedar dot com." 31.17–33.18, kemudian senyap ~2.2s | Buku hampir lurus, perlahan | "Dapatkan di / **tanpasedar.com** / **RM79**" (RM79 warna hangat, 1.3×) f952–1080 (kekal hingga akhir) |
 
 Jumlah: 166+130+114+138+140+112+72+78+130 = 1080 frame.
 
@@ -25,4 +25,4 @@ VO: `public/assets/terpenjara/voiceover-15s.wav` dibina oleh `projects/terpenjar
 | 2 | 148–245 | "Ada yang menahan kita, walaupun tiada yang mengunci." 5.12–7.97 | A tolak masuk ke cahaya pintu, putih 18f akhir | "Ada yang menahan kita, / **walaupun tiada / yang mengunci.**" f152–240 |
 | 3 | 245–300 | "Terpenjara Tanpa Sedar." 8.44–9.78 | Buku (pendedahan) dari kilauan | none |
 | 4 | 300–370 | "Buku terbaru Da'i Izzhar Nazri." 10.13–12.22 | Penulis dalam bingkai pintu | "Buku terbaru / **Da’i Izzhar Nazri**" f302–370 |
-| 5 | 370–450 | "Dapatkan di tanpasedar dot com." 12.58–14.59 | Buku hampir lurus | "Dapatkan di / **tanpasedar.com**" f372–450 (kekal) |
+| 5 | 370–450 | "Dapatkan di tanpasedar dot com." 12.58–14.59 | Buku hampir lurus | "Dapatkan di / **tanpasedar.com** / **RM79**" f372–450 (kekal) |

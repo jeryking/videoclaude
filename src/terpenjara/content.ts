@@ -1,6 +1,9 @@
 /** Content for the "Terpenjara Tanpa Sedar" promo. Layout lives in TerpenjaraPromo.tsx. */
 export type Rect = {x: number; y: number; w: number};
-export type Line = {text: string; bold?: boolean};
+export type Line = {text: string; bold?: boolean; accent?: boolean; gapBefore?: number; scale?: number};
+
+/** Price verified on tanpasedar.com WooCommerce (product 7056, regular price 79, in stock) on 2026-12-01. */
+export const PRICE = 'RM79';
 /** `from` is relative to the enclosing shot. */
 export type Cue = {from: number; dur: number; size: number; lines: Line[]; holdToEnd?: boolean};
 
@@ -57,7 +60,7 @@ const fullShots: Shot[] = [
   ]},
   // "Dapatkan di tanpasedar dot com." 31.17–33.18s, then a held end card.
   {kind: 'book', variant: 'cta', from: 950, dur: 130, cues: [
-    {from: 2, dur: 128, size: 80, holdToEnd: true, lines: [{text: 'Dapatkan di'}, {text: 'tanpasedar.com', bold: true}]},
+    {from: 2, dur: 128, size: 80, holdToEnd: true, lines: [{text: 'Dapatkan di'}, {text: 'tanpasedar.com', bold: true}, {text: PRICE, bold: true, accent: true, gapBefore: 0.4, scale: 1.3}]},
   ]},
 ];
 
@@ -83,7 +86,7 @@ const shortShots: Shot[] = [
   ]},
   // "Dapatkan di tanpasedar dot com."
   {kind: 'book', variant: 'cta', from: 370, dur: 80, cues: [
-    {from: 2, dur: 78, size: 80, holdToEnd: true, lines: [{text: 'Dapatkan di'}, {text: 'tanpasedar.com', bold: true}]},
+    {from: 2, dur: 78, size: 80, holdToEnd: true, lines: [{text: 'Dapatkan di'}, {text: 'tanpasedar.com', bold: true}, {text: PRICE, bold: true, accent: true, gapBefore: 0.4, scale: 1.3}]},
   ]},
 ];
 
