@@ -1,7 +1,7 @@
 import React from 'react';
 import {AbsoluteFill, Audio, Easing, Img, Sequence, interpolate, random, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import {textOpacity} from '../textTiming';
-import {AUTHOR, COVER, Cue, Rect, Shot, VOICE, XFADE, shots} from './content';
+import {AUTHOR, COVER, CUTS, Cue, CutId, Rect, Shot, XFADE} from './content';
 import {DISPLAY, ensureFonts} from './fonts';
 
 ensureFonts();
@@ -114,14 +114,14 @@ const BookShot: React.FC<{shot: Extract<Shot, {kind: 'book'}>}> = ({shot}) => {
   </AbsoluteFill>;
 };
 
-export const TerpenjaraPromo: React.FC = () => {
+export const TerpenjaraPromo: React.FC<{cut: CutId}> = ({cut}) => {
+  const {voice, shots, openFade} = CUTS[cut];
   return <AbsoluteFill style={{background: BG}}>
-    <Sequence from={VOICE.from}><Audio src={staticFile(VOICE.src)} /></Sequence>
+    <Sequence from={voice.from}><Audio src={staticFile(voice.src)} /></Sequence>
     {shots.map((shot, i) => {
-      const first = i === 0;
       const last = i === shots.length - 1;
       return <Sequence key={i} from={shot.from} durationInFrames={shot.dur + (last ? 0 : XFADE)}>
-        <Fade first={first}>
+        <Fade frames={i === 0 ? openFade : XFADE}>
           {shot.kind === 'crop' && <CropShot shot={shot} />}
           {shot.kind === 'author' && <AuthorShot />}
           {shot.kind === 'book' && <BookShot shot={shot} />}
@@ -133,8 +133,8 @@ export const TerpenjaraPromo: React.FC = () => {
 };
 
 /** First shot fades from black; later shots crossfade over the previous one's tail. */
-const Fade: React.FC<{first: boolean; children: React.ReactNode}> = ({first, children}) => {
+const Fade: React.FC<{frames: number; children: React.ReactNode}> = ({frames, children}) => {
   const frame = useCurrentFrame();
-  const opacity = interpolate(frame, [0, first ? 20 : XFADE], [0, 1], {extrapolateRight: 'clamp'});
+  const opacity = interpolate(frame, [0, frames], [0, 1], {extrapolateRight: 'clamp'});
   return <AbsoluteFill style={{opacity}}>{children}</AbsoluteFill>;
 };

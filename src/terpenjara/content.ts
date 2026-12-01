@@ -13,17 +13,16 @@ export const AUTHOR = {src: 'assets/terpenjara/dai.jpg'};
  * Phrase timings come from silence detection (16 speech segments = 16 script phrases);
  * absolute frames = (seconds + 0.3) × 30. See projects/terpenjara/shotlist.md.
  */
-export const VOICE = {src: 'assets/terpenjara/voiceover.wav', from: 9};
+export type Voice = {src: string; from: number};
 
 export type Shot =
   | {kind: 'crop'; from: number; dur: number; a: Rect; b: Rect; light?: [number, number]; whiteOut?: number; cues: Cue[]}
   | {kind: 'author'; from: number; dur: number; cues: Cue[]}
   | {kind: 'book'; variant: 'reveal' | 'cta'; flashIn?: boolean; from: number; dur: number; cues: Cue[]};
 
-export const TOTAL = 1080;
 export const XFADE = 10;
 
-export const shots: Shot[] = [
+const fullShots: Shot[] = [
   // "Kita dah sedar kita terluka." 0.0–1.65s · "Tapi kenapa… masih rasa tersekat?" 2.28–4.73s
   {kind: 'crop', from: 0, dur: 166, a: {x: 0, y: 300, w: 410}, b: {x: 20, y: 310, w: 380}, light: [0.95, 1.1], cues: [
     {from: 9, dur: 61, size: 104, lines: [{text: 'Dah sedar'}, {text: 'terluka.', bold: true}]},
@@ -60,3 +59,37 @@ export const shots: Shot[] = [
     {from: 2, dur: 128, size: 80, holdToEnd: true, lines: [{text: 'Dapatkan di'}, {text: 'tanpasedar.com', bold: true}]},
   ]},
 ];
+
+/**
+ * 15s ad cut. Voice = projects/terpenjara/make-vo-15s.sh output, starting at frame 0.
+ * Speech in the cut (s): A 0.15–1.80 · B 2.18–4.63 · C 5.12–7.97 · D1 8.44–9.78 · D2 10.13–12.22 · E 12.58–14.59.
+ */
+const shortShots: Shot[] = [
+  // "Kita dah sedar kita terluka." · "Tapi kenapa… masih rasa tersekat?"
+  {kind: 'crop', from: 0, dur: 148, a: {x: 0, y: 300, w: 410}, b: {x: 20, y: 310, w: 380}, light: [1.0, 1.15], cues: [
+    {from: 4, dur: 58, size: 104, lines: [{text: 'Dah sedar'}, {text: 'terluka.', bold: true}]},
+    {from: 63, dur: 82, size: 104, lines: [{text: 'Tapi kenapa'}, {text: 'masih tersekat?', bold: true}]},
+  ]},
+  // "Ada yang menahan kita, walaupun tiada yang mengunci."
+  {kind: 'crop', from: 148, dur: 97, a: {x: 600, y: 200, w: 400}, b: {x: 740, y: 300, w: 240}, light: [0.9, 1.1], whiteOut: 18, cues: [
+    {from: 4, dur: 88, size: 96, lines: [{text: 'Ada yang menahan kita,'}, {text: 'walaupun tiada\nyang mengunci.', bold: true}]},
+  ]},
+  // "Terpenjara Tanpa Sedar." — title is on the cover.
+  {kind: 'book', variant: 'reveal', flashIn: true, from: 245, dur: 55, cues: []},
+  // "Buku terbaru Da'i Izzhar Nazri."
+  {kind: 'author', from: 300, dur: 70, cues: [
+    {from: 2, dur: 68, size: 84, lines: [{text: 'Buku terbaru'}, {text: 'Da’i Izzhar Nazri', bold: true}]},
+  ]},
+  // "Dapatkan di tanpasedar dot com."
+  {kind: 'book', variant: 'cta', from: 370, dur: 80, cues: [
+    {from: 2, dur: 78, size: 80, holdToEnd: true, lines: [{text: 'Dapatkan di'}, {text: 'tanpasedar.com', bold: true}]},
+  ]},
+];
+
+/** openFade: frames of fade-from-black on the first shot (ads need a visible first frame). */
+export type Cut = {total: number; voice: Voice; shots: Shot[]; openFade: number};
+export const CUTS = {
+  full: {total: 1080, voice: {src: 'assets/terpenjara/voiceover.wav', from: 9}, shots: fullShots, openFade: 20},
+  ad15: {total: 450, voice: {src: 'assets/terpenjara/voiceover-15s.wav', from: 0}, shots: shortShots, openFade: 3},
+} satisfies Record<string, Cut>;
+export type CutId = keyof typeof CUTS;

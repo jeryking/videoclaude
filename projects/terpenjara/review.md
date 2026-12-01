@@ -13,3 +13,9 @@
 | Technical | pass | `npm run typecheck` lulus; render Remotion + Chromium setempat |
 | Rights & truth | perhatian | Muka depan, gambar penulis dan audio dibekalkan pengguna; produk disahkan di tanpasedar.com. Tiada harga/testimoni |
 | Gerak | sebahagian | Bingkai sampel sahaja; belum ditonton pada kelajuan biasa |
+
+# Review — out/terpenjara-iklan-15s.mp4 (2026-12-01)
+- Timing: pass — ffprobe video 15.000s, audio 15.019s; 1080×1920, 30fps.
+- Sound: sebahagian — silencedetect pada VO 15s mengesahkan jeda di 1.80/4.63/7.97/9.78/12.22/14.59s seperti dirancang; potongan berada dalam jeda dengan fade 20–30ms. **Belum didengar** — sambungan antara ayat perlu didengar.
+- First frame: pass — f3 sudah menunjukkan babak bilik (fade pembuka 3f).
+- Text/clean frame: pass (statik) — bingkai sampel pada setiap cue & potongan.

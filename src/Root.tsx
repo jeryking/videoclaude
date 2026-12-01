@@ -5,12 +5,13 @@ import {MotivoStudy, StudyStyle} from './MotivoStudy';
 import {GalleryPoster} from './GalleryPoster';
 import {gallery} from './gallery-data';
 import {TerpenjaraPromo} from './terpenjara/TerpenjaraPromo';
-import {TOTAL} from './terpenjara/content';
+import {CUTS} from './terpenjara/content';
 
 export const RemotionRoot: React.FC = () => {
   return (
     <>
-      <Composition id="Terpenjara-Promo-Portrait" component={TerpenjaraPromo} durationInFrames={TOTAL} fps={30} width={1080} height={1920} />
+      <Composition id="Terpenjara-Promo-Portrait" component={TerpenjaraPromo} defaultProps={{cut: 'full' as const}} durationInFrames={CUTS.full.total} fps={30} width={1080} height={1920} />
+      <Composition id="Terpenjara-Promo-15s" component={TerpenjaraPromo} defaultProps={{cut: 'ad15' as const}} durationInFrames={CUTS.ad15.total} fps={30} width={1080} height={1920} />
       {gallery.map(poster => <Composition
         key={poster.slug}
         id={`Gallery-${poster.slug}`}

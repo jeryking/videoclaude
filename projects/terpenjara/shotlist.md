@@ -15,3 +15,14 @@ Masa frasa VO diukur dengan `silencedetect` (−38 dB, 0.18s); frame mutlak = (s
 | 9 | 950–1080 | "Dapatkan di tanpasedar dot com." 31.17–33.18, kemudian senyap ~2.2s | Buku hampir lurus, perlahan | "Dapatkan di / **tanpasedar.com**" f952–1080 (kekal hingga akhir) |
 
 Jumlah: 166+130+114+138+140+112+72+78+130 = 1080 frame.
+
+# Versi iklan 15s — `Terpenjara-Promo-15s`, 450 frame
+VO: `public/assets/terpenjara/voiceover-15s.wav` dibina oleh `projects/terpenjara/make-vo-15s.sh` daripada take SuaraBM penuh (kelajuan & pic asal; potongan di dalam jeda). Fade pembuka 3f supaya bingkai pertama/thumbnail nampak gambar.
+
+| # | Frame | Frasa VO (saat dalam potongan) | Visual | On-screen text (cue mutlak) |
+|---|---|---|---|---|
+| 1 | 0–148 | "Kita dah sedar kita terluka." 0.15–1.80 · "Tapi kenapa… masih rasa tersekat?" 2.18–4.63 | A katil | "Dah sedar / **terluka.**" f4–62 · "Tapi kenapa / **masih tersekat?**" f63–145 |
+| 2 | 148–245 | "Ada yang menahan kita, walaupun tiada yang mengunci." 5.12–7.97 | A tolak masuk ke cahaya pintu, putih 18f akhir | "Ada yang menahan kita, / **walaupun tiada / yang mengunci.**" f152–240 |
+| 3 | 245–300 | "Terpenjara Tanpa Sedar." 8.44–9.78 | Buku (pendedahan) dari kilauan | none |
+| 4 | 300–370 | "Buku terbaru Da'i Izzhar Nazri." 10.13–12.22 | Penulis dalam bingkai pintu | "Buku terbaru / **Da’i Izzhar Nazri**" f302–370 |
+| 5 | 370–450 | "Dapatkan di tanpasedar dot com." 12.58–14.59 | Buku hampir lurus | "Dapatkan di / **tanpasedar.com**" f372–450 (kekal) |
