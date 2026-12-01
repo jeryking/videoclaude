@@ -1,0 +1,14 @@
+# Terpenjara Tanpa Sedar — promo buku (9:16)
+
+- **Audiens:** pembaca Terluka Tanpa Sedar dan sesiapa yang "dah faham lukanya tapi masih tersekat". Media sosial (Reels/TikTok/Meta), kebanyakan ditonton tanpa bunyi.
+- **Idea utama:** Soalan dari Prakata — "Saya dah sedar saya terluka… kenapa saya masih rasa tersekat?" — dijawab dengan imej buku: pintu yang sudah terbuka.
+- **Hook (0–4.5s):** "Dah sedar terluka. / Tapi kenapa masih tersekat?"
+- **Rasa:** sunyi, jujur, perlahan; dari gelap bilik ke cahaya pintu. Tiada janji penyembuhan.
+- **Resipi:** faceless essay + product detail (pertanyaan → tanda-tanda → ayat kunci → buku & penulis → CTA).
+- **Visual:** gambar muka depan buku (diekstrak dari PDF, 1052×1481). Hanya kawasan y 150–1030 dipakai untuk babak supaya logo & tajuk asal tidak terpapar; muka depan penuh hanya pada babak buku. Gambar Da'i Izzhar Nazri (dibekalkan pengguna) dalam bingkai pintu bercahaya.
+- **Tipografi:** Inter Display (Bold untuk penekanan, Light untuk pengantar) — sama keluarga dengan muka depan. Rata kiri, bahagian bawah-tengah, jauh dari tepi bawah. Fon OFL, disalin ke `public/fonts/inter`.
+- **Palet:** maroon gelap #1a0a0d, krim #f3ecdf, cahaya hangat #f2c9a0.
+- **Gerak:** tolak-masuk perlahan (Ken Burns) atas potongan gambar, crossfade 10 frame, satu aksi dominan setiap babak; cahaya meningkat ke arah pintu. Bijian filem halus untuk menyorok kelembutan potongan yang dibesarkan.
+- **Audio:** Suara latar SuaraBM (dipilih pengguna 2026-11-30) — menunggu fail audio dieksport. Masa cue akan diselaraskan dengan audio sebenar. Muzik: belum ditentukan.
+- **CTA:** tanpasedar.com — disahkan produk "Terpenjara Tanpa Sedar" wujud (RM79, ada stok) melalui WooCommerce pada 2026-11-30. Harga TIDAK dipaparkan melainkan diminta.
+- **Elak:** janji sembuh/terapi, testimoni rekaan, harga/diskaun rekaan, label sudut/watermark/bar progres, kad atau panel di belakang teks, emoji, whoosh setiap potongan.
