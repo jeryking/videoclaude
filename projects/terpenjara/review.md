@@ -19,3 +19,9 @@
 - Sound: sebahagian — silencedetect pada VO 15s mengesahkan jeda di 1.80/4.63/7.97/9.78/12.22/14.59s seperti dirancang; potongan berada dalam jeda dengan fade 20–30ms. **Belum didengar** — sambungan antara ayat perlu didengar.
 - First frame: pass — f3 sudah menunjukkan babak bilik (fade pembuka 3f).
 - Text/clean frame: pass (statik) — bingkai sampel pada setiap cue & potongan.
+
+# Review — versi bermuzik (2026-12-01): out/terpenjara-36s-muzik.mp4, out/terpenjara-iklan-15s-muzik.mp4
+- Technical: pass — 36.000s / 15.000s, AAC 192k; −14.1 LUFS bersepadu, puncak −1.4 dBFS (ebur128).
+- Balance: pass (meter) — versi 15s, RMS semasa ucapan: VO −18 hingga −20 dB, muzik −35 hingga −41 dB (15–22 dB di bawah suara); dalam jeda muzik naik ke ≈ −32 dB.
+- Sound: **belum didengar** — kejelasan suara, rasa muzik dan peralihan perlu didengar oleh manusia, termasuk pada pembesar suara telefon.
+- Rights: muzik dibekalkan pengguna (nama fail menunjukkan Pixabay Music, atlasaudio, 510218); lesen tidak disemak oleh agent.

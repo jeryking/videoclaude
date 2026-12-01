@@ -13,6 +13,7 @@ export const AUTHOR = {src: 'assets/terpenjara/dai.jpg'};
  * Phrase timings come from silence detection (16 speech segments = 16 script phrases);
  * absolute frames = (seconds + 0.3) × 30. See projects/terpenjara/shotlist.md.
  */
+/** Final audio mix (voice + ducked piano) built by projects/terpenjara/make-mix.sh; the 0.3s voice offset is baked into mix-full.wav. */
 export type Voice = {src: string; from: number};
 
 export type Shot =
@@ -89,7 +90,7 @@ const shortShots: Shot[] = [
 /** openFade: frames of fade-from-black on the first shot (ads need a visible first frame). */
 export type Cut = {total: number; voice: Voice; shots: Shot[]; openFade: number};
 export const CUTS = {
-  full: {total: 1080, voice: {src: 'assets/terpenjara/voiceover.wav', from: 9}, shots: fullShots, openFade: 20},
-  ad15: {total: 450, voice: {src: 'assets/terpenjara/voiceover-15s.wav', from: 0}, shots: shortShots, openFade: 3},
+  full: {total: 1080, voice: {src: 'assets/terpenjara/mix-full.wav', from: 0}, shots: fullShots, openFade: 20},
+  ad15: {total: 450, voice: {src: 'assets/terpenjara/mix-15s.wav', from: 0}, shots: shortShots, openFade: 3},
 } satisfies Record<string, Cut>;
 export type CutId = keyof typeof CUTS;
