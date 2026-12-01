@@ -1,7 +1,7 @@
 import React from 'react';
-import {AbsoluteFill, Easing, Img, Sequence, interpolate, random, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
+import {AbsoluteFill, Audio, Easing, Img, Sequence, interpolate, random, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import {textOpacity} from '../textTiming';
-import {AUTHOR, COVER, Cue, Rect, Shot, XFADE, shots} from './content';
+import {AUTHOR, COVER, Cue, Rect, Shot, VOICE, XFADE, shots} from './content';
 import {DISPLAY, ensureFonts} from './fonts';
 
 ensureFonts();
@@ -71,7 +71,6 @@ const AuthorShot: React.FC = () => {
   const {width, height} = useVideoConfig();
   const open = interpolate(frame, [4, 30], [100, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.inOut(Easing.cubic)});
   const zoom = interpolate(frame, [0, 130], [1.06, 1], {easing: drift});
-  const flash = interpolate(frame, [0, 18], [0.9, 0], {extrapolateRight: 'clamp'});
   const dw = width * 0.6, dh = height * 0.52;
   return <AbsoluteFill style={{background: `radial-gradient(ellipse 60% 45% at 50% 38%, #3a1a1c 0%, ${BG} 75%)`}}>
     <div style={{position: 'absolute', left: (width - dw) / 2 - 14, top: height * 0.12 - 14, width: dw + 28, height: dh + 14,
@@ -84,14 +83,17 @@ const AuthorShot: React.FC = () => {
       <AbsoluteFill style={{background: WARM, mixBlendMode: 'soft-light', opacity: 0.35}} />
     </div>
     <Texture />
-    <AbsoluteFill style={{background: '#fff3e2', opacity: flash}} />
   </AbsoluteFill>;
 };
 
-const BookShot: React.FC = () => {
+const BookShot: React.FC<{shot: Extract<Shot, {kind: 'book'}>}> = ({shot}) => {
   const frame = useCurrentFrame();
   const {width, height} = useVideoConfig();
-  const t = drift(Math.min(1, frame / 190));
+  const t = drift(Math.min(1, frame / (shot.dur + XFADE)));
+  const cta = shot.variant === 'cta';
+  const turn = cta ? -7 + 7 * t : -18 + 10 * t;
+  const size = cta ? 0.98 + 0.03 * t : 0.92 + 0.06 * t;
+  const flash = shot.flashIn ? interpolate(frame, [0, 20], [0.92, 0], {extrapolateRight: 'clamp', easing: Easing.out(Easing.quad)}) : 0;
   const bw = width * 0.6, bh = bw * COVER.h / COVER.w;
   return <AbsoluteFill style={{background: BG, overflow: 'hidden'}}>
     <Img src={staticFile(COVER.src)} style={{position: 'absolute', inset: -80, width: width + 160, height: height + 160, objectFit: 'cover',
@@ -99,7 +101,7 @@ const BookShot: React.FC = () => {
     <AbsoluteFill style={{background: `radial-gradient(ellipse 70% 50% at 50% 38%, rgba(58,26,28,.5) 0%, ${BG} 85%)`}} />
     <div style={{position: 'absolute', left: (width - bw) / 2, top: height * 0.13, width: bw, height: bh, perspective: 2200}}>
       <div style={{width: '100%', height: '100%', position: 'relative',
-        transform: `rotateY(${-16 + 10 * t}deg) scale(${0.95 + 0.05 * t})`, transformOrigin: '30% 50%',
+        transform: `rotateY(${turn}deg) scale(${size})`, transformOrigin: '30% 50%',
         boxShadow: '30px 50px 90px rgba(0,0,0,.65), 0 0 2px rgba(0,0,0,.6)', borderRadius: '2px 6px 6px 2px', overflow: 'hidden'}}>
         <Img src={staticFile(COVER.src)} style={{width: '100%', height: '100%', display: 'block'}} />
         <div style={{position: 'absolute', left: 0, top: 0, bottom: 0, width: '5%',
@@ -108,11 +110,13 @@ const BookShot: React.FC = () => {
       </div>
     </div>
     <Texture />
+    {flash > 0 && <AbsoluteFill style={{background: '#fff3e2', opacity: flash}} />}
   </AbsoluteFill>;
 };
 
 export const TerpenjaraPromo: React.FC = () => {
   return <AbsoluteFill style={{background: BG}}>
+    <Sequence from={VOICE.from}><Audio src={staticFile(VOICE.src)} /></Sequence>
     {shots.map((shot, i) => {
       const first = i === 0;
       const last = i === shots.length - 1;
@@ -120,7 +124,7 @@ export const TerpenjaraPromo: React.FC = () => {
         <Fade first={first}>
           {shot.kind === 'crop' && <CropShot shot={shot} />}
           {shot.kind === 'author' && <AuthorShot />}
-          {shot.kind === 'book' && <BookShot />}
+          {shot.kind === 'book' && <BookShot shot={shot} />}
           {shot.cues.map((c, j) => <TextCue key={j} cue={c} bottom={shot.kind === 'author' ? 0.2 : shot.kind === 'book' ? 0.11 : 0.25} />)}
         </Fade>
       </Sequence>;
