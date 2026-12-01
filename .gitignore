@@ -14,7 +14,8 @@ public/assets/
 dist/
 __pycache__/
 *.pyc
-projects/
+projects/*
+!projects/terpenjara/
 .motivo/
 *.log
 .DS_Store
